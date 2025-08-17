@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Cities</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #1c1c1c, #8e44ad);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .city-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .city-list li {
+      background: rgba(255, 255, 255, 0.1);
+      margin: 0.8rem 0;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .city-list li:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Explore Famous Cities</h1>
+    <p>Discover some of the most vibrant cities around the world.</p>
+  </header>
+
+  <ul class="city-list">
+    <li>Paris, France</li>
+    <li>New York City, USA</li>
+    <li>Tokyo, Japan</li>
+    <li>London, England</li>
+    <li>Dubai, UAE</li>
+    <li>Rome, Italy</li>
+    <li>Sydney, Australia</li>
+    <li>Rio de Janeiro, Brazil</li>
+    <li>Bangkok, Thailand</li>
+    <li>Singapore</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Destination-A Way To Find Happiness</title>
+  <link rel="icon" href="fevicon.png">
+  <style>
+    :root {
+     
+      --bg-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop");
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    
+    .backdrop::before {
+      content: "";
+      position: fixed;
+      inset: -20px;              
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px) brightness(0.75);
+      transform: scale(1.05);
+      z-index: -2;
+    }
+
+    
+    .backdrop::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(60% 50% at 50% 40%, rgba(0,0,0,.15), rgba(0,0,0,.55));
+      z-index: -1;
+    }
+
+
+
+    h1 {
+      margin: 0 0 .25rem;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      letter-spacing: .5px;
+      text-shadow: 0 6px 22px rgba(0,0,0,.45);
+    }
+
+    p.tagline {
+      margin: 0 0 1.5rem;
+      opacity: .9;
+      font-size: clamp(.95rem, 1.8vw, 1.1rem);
+    }
+
+   
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 1rem;
+      width: min(92vw, 560px);
+      margin-inline: auto;
+    }
+
+    a.btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 10px;
+      justify-content: center;
+      padding: 1rem 1.25rem;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.35);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform .18s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    Soft looping shine animation
+    a.btn::before {
+      content: "";
+      position: absolute;
+      left: -40%; right: -40%; top: -160%; height: 200%;
+      background: radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,.35), transparent 60%);
+      transform: translateY(0);
+      animation: shine 3.6s linear infinite;
+      opacity: .6;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a.btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: rgba(255,255,255,.16);
+      border-color: rgba(255,255,255,.6);
+      box-shadow: 0 16px 36px rgba(0,0,0,.32);
+    }
+
+    a.btn:active { transform: translateY(0) scale(.99); }
+
+   
+    .bubble { position: fixed; border-radius: 50%; opacity: .35; filter: blur(6px); pointer-events: none; }
+    .b1 { width: 200px; height: 200px; left: 8%; top: 65%; background: #89CFF0; animation: float 18s ease-in-out infinite; }
+    .b2 { width: 140px; height: 140px; right: 10%; top: 18%; background: #FFB6C1; animation: float 22s ease-in-out infinite reverse; }
+    .b3 { width: 90px; height: 90px; left: 18%; top: 20%; background: #B0E57C; animation: float 26s ease-in-out infinite; }
+
+    @keyframes shine { to { transform: translateY(220%); } }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-18px) translateX(10px) scale(1.04); }
+    }
+
+    footer {
+      position: fixed;
+      bottom: .75rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: .85rem;
+      opacity: .8;
+    }
+
+   
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; width: min(92vw, 360px); }
+    }
+  </style>
+</head>
+<body class="backdrop">
+
+  <span class="bubble b1"></span>
+  <span class="bubble b2"></span>
+  <span class="bubble b3"></span>
+
+  <main class="wrap" role="main" aria-label="Travel destinations">
+    <h1>Find Your Next Escape</h1>
+    <p class="tagline">Pick a vibe and start exploring breathtaking places around the world.</p>
+
+    <nav class="grid" aria-label="Primary">
+      <a class="btn" href="/beaches.html" aria-label="Explore Beaches">🏝️&nbsp;&nbsp;Beaches</a>
+      <a class="btn" href="/mnt.html" aria-label="Explore Mountains">🏔️&nbsp;&nbsp;Mountains</a>
+      <a class="btn" href="/city.html" aria-label="Explore Cities">🌆&nbsp;&nbsp;Cities</a>
+      <a class="btn" href="/book.html" aria-label="Book Your Trip">✈️&nbsp;&nbsp;Book Now</a>
+    </nav>
+  </main>
+
+  <footer>
+    <small>Made with &hearts;by Shivam.</small>
+  </footer>
+</body>
+</html>
